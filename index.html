@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deception Game Data</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Deception Game Data</h1>
+      <div class="topbar-actions">
+        <button id="btn-export" class="btn btn-ghost" title="Download all data as a JSON file">Export</button>
+        <button id="btn-import" class="btn btn-ghost" title="Load data from a JSON file">Import</button>
+        <input id="file-import" type="file" accept="application/json,.json" hidden>
+        <span id="save-status" class="save-status" aria-live="polite">Saved</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" data-tab="sheet" role="tab">Game Sheet</button>
+      <button class="tab" data-tab="roles" role="tab">Role List</button>
+      <button class="tab" data-tab="templates" role="tab">Templates</button>
+    </nav>
+
+    <!-- ============ GAME SHEET ============ -->
+    <section id="tab-sheet" class="panel is-active" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Game Sheet</h2>
+          <p class="muted">15 slots. Pick a role for each and jot notes.</p>
+        </div>
+        <div class="panel-head-actions">
+          <label class="inline-field">
+            Load template
+            <select id="template-loader">
+              <option value="">— select —</option>
+            </select>
+          </label>
+          <button id="btn-clear-sheet" class="btn btn-ghost">Clear sheet</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th class="col-num">#</th>
+              <th class="col-role">Role</th>
+              <th class="col-notes">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="sheet-body"><!-- rows injected --></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ ROLE LIST ============ -->
+    <section id="tab-roles" class="panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Role List</h2>
+          <p class="muted">Define each role and how it works. These feed the Role dropdown on the sheet.</p>
+        </div>
+        <button id="btn-add-role" class="btn">+ Add role</button>
+      </div>
+
+      <div id="roles-list" class="roles-list"><!-- role cards injected --></div>
+      <p id="roles-empty" class="empty-hint" hidden>No roles yet. Add one to get started.</p>
+    </section>
+
+    <!-- ============ TEMPLATES ============ -->
+    <section id="tab-templates" class="panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Game Templates</h2>
+          <p class="muted">Save a full 15-role lineup as a named mode, then load it onto the sheet anytime.</p>
+        </div>
+        <div class="panel-head-actions">
+          <label class="inline-field">
+            Save current sheet as
+            <input id="template-name" type="text" placeholder="e.g. Classic 15" maxlength="60">
+          </label>
+          <button id="btn-save-template" class="btn">Save template</button>
+        </div>
+      </div>
+
+      <div id="templates-list" class="templates-list"><!-- template cards injected --></div>
+      <p id="templates-empty" class="empty-hint" hidden>No templates saved yet.</p>
+    </section>
+
+    <footer class="foot muted">
+      Data is stored in this browser's <strong>localStorage</strong> — it stays until you clear it. Use Export/Import to move it to another browser.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
